@@ -18,8 +18,9 @@
             }
             else
             {
-                <form method="get"
-                      action="@Url.Content("~/stub/select-organisation")">
+                <form method="post"
+                    action="@Url.Content("~/stub/select-organisation")"
+                    asp-antiforgery="true">
                     <input asp-for="ReturnUrl" type="hidden" />
 
                     <div class="govuk-form-group">

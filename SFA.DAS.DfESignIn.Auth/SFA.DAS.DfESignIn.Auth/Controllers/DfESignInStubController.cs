@@ -151,10 +151,11 @@ namespace SFA.DAS.DfESignIn.Auth.Controllers
             return LocalRedirect(returnUrl);
         }
 
-        [HttpGet("select-organisation")]
+        [HttpPost("select-organisation")]
+        [ValidateAntiForgeryToken]
         public IActionResult SelectOrganisation(
-            string userId,
-            string returnUrl = "/")
+            [FromForm] string userId,
+            [FromForm] string returnUrl = "/")
         {
             if (!IsStubAuthenticationEnabled() ||
                 string.IsNullOrWhiteSpace(userId))
