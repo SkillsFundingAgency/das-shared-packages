@@ -1,5 +1,4 @@
 @model string
-@using System.Net
 @using SFA.DAS.Employer.Shared.UI
 @inject UrlBuilder LinkGenerator
 @inject MaPageConfiguration OptionsAccessor
@@ -9,16 +8,7 @@
     var selectedSection = ViewData.SelectedNavigationSection();
 }
 
-@{
-    bool IsErrorPage()
-    {
-        if (ViewBag.IsErrorPage is bool)
-        {
-            return ViewBag.IsErrorPage;
-        }
-
-        return false;
-    }
+@{    
 
     bool ParseHideNavFromViewBag()
     {
@@ -28,14 +18,7 @@
         }
 
         return true;
-    }
-
-    string GetEncodedReturnUrl(string url)
-    {
-        var encodedReturnUrl = WebUtility.UrlEncode(url);
-
-        return encodedReturnUrl;
-    }
+    }    
 
     string BuildListItemClass(NavigationSection section, NavigationSection sectionSelected)
     {
