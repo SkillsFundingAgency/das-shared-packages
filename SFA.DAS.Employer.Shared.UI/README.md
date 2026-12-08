@@ -71,12 +71,28 @@ Example `SFA.DAS.Employer.Shared.UI` Configuration:
             "AccountsFinance": "/accounts/{0}/finance",
             "AccountsTeamsView": "/accounts/{0}/teams/view",
             "AccountsAgreements": "/accounts/{0}/agreements",
+            "AboutYourAgreement": "/accounts/{0}/agreements/{1}/about-your-agreement",
             "AccountsSchemes": "/accounts/{0}/schemes",
+            "CookiesInAccount": "/accounts/{0}/cookieConsent",
+            "CookiesInAccountDetails": "/accounts/{0}/cookieConsent/details",
             "ChangePasswordReturn": "/service/password/change",
             "ChangeEmailReturn": "/service/email/change"
         },
         "Finance": {
-            "AccountsFinance": "/accounts/{0}/finance"
+            "AccountsFinance": "/accounts/{0}/finance",
+            "TransferConnections": "/accounts/{0}/transfers/connections"
+        },
+        "Reservations": {
+            "Dashboard", "/accounts/{0}/reservations/manage",
+            "ReservationsHome": "/accounts/{0}/reservations",
+            "SelectForAssign": "/accounts/{0}/reservations/{1}/select?providerId={2}&transferSenderId={3}&encodedPledgeApplicationId={4}&apprenticeshipSessionKey={5}",
+            "SelectBeforeProviderSelected": "/accounts/{0}/reservations/{1}/select?beforeProviderSelected=true&apprenticeshipSessionKey={2}",
+            "SelectFromCohortDetails": "/accounts/{0}/reservations/{1}/select?cohortReference={2}&transferSenderId={3}&encodedPledgeApplicationId={4}"
+        },
+        "Transfers": {
+            "Applications": "/accounts/{0}/applications",
+            "Application": "/accounts/{0}/applications/{1}",
+            "PledgeApplication": "/accounts/{0}/pledges/{1}/applications/{2}"
         },
         "Commitments": {
             "ApprenticesHome": "/commitments/accounts/{0}/apprentices/home"

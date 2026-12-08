@@ -14,6 +14,8 @@ public class UrlBuilderTests
         urlBuilder.AccountsLink("AccountsHome", "").Should().Be("https://accounts.test-eas.apprenticeships.education.gov.uk/");
         urlBuilder.AccountsLink("AccountsHome", "ABC123").Should().Be("https://accounts.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/teams");
         urlBuilder.AccountsLink("AccountsTeamsView", "ABC123").Should().Be("https://accounts.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/teams/view");
+        urlBuilder.AccountsLink("AboutYourAgreement", "ABC123", "DEF456").Should().Be("https://accounts.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/agreements/DEF456/about-your-agreement");
+        urlBuilder.AccountsLink("CookiesInAccountDetails", "ABC123").Should().Be("https://accounts.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/cookieConsent/details");
     }
 
     [Test]
@@ -31,6 +33,7 @@ public class UrlBuilderTests
         var urlBuilder = new UrlBuilder("test");
 
         urlBuilder.FinanceLink("AccountsFinance", "ABC123").Should().Be("https://finance.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/finance");
+        urlBuilder.FinanceLink("TransferConnections", "ABC123").Should().Be("https://finance.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/transfers/connections");
     }
 
     [Test]
@@ -87,6 +90,12 @@ public class UrlBuilderTests
         urlBuilder
             .RecruitLink("RecruitHome", "ABC123")
             .Should().Be($"https://recruit.{expectedUrlPart}.gov.uk/accounts/ABC123");
+        urlBuilder.TransfersLink("Applications", "ABC123")
+            .Should().Be($"https://transfers.{expectedUrlPart}.gov.uk/accounts/ABC123/applications");
+        urlBuilder.TransfersLink("Application", "ABC123", "DEF456")
+            .Should().Be($"https://transfers.{expectedUrlPart}.gov.uk/accounts/ABC123/applications/DEF456");
+        urlBuilder.TransfersLink("PledgeApplication", "ABC123", "GHI789", "DEF456")
+            .Should().Be($"https://transfers.{expectedUrlPart}.gov.uk/accounts/ABC123/pledges/GHI789/applications/DEF456");
     }
 
     [TestCase("at", "at")]
@@ -103,6 +112,21 @@ public class UrlBuilderTests
         urlBuilder
             .UsersLink("TermsAndConditions")
             .Should().Be($"https://{expectedUrlPart}-login.apprenticeships.education.gov.uk/TermsAndConditions");
+    }
+
+    [Test]
+    public void Then_The_Reservations_Links_Are_Built()
+    {
+        var urlBuilder = new UrlBuilder("test");
+
+        urlBuilder.ReservationsLink("ReservationsHome", "ABC123")
+            .Should().Be("https://securefunding.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/reservations");
+        urlBuilder.ReservationsLink("SelectForAssign", "ABC123", "789", "234", "transfer-sender", "encoded-pledge", "session-key")
+            .Should().Be("https://securefunding.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/reservations/789/select?providerId=234&transferSenderId=transfer-sender&encodedPledgeApplicationId=encoded-pledge&apprenticeshipSessionKey=session-key");
+        urlBuilder.ReservationsLink("SelectBeforeProviderSelected", "ABC123", "789", "session-key")
+            .Should().Be("https://securefunding.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/reservations/789/select?beforeProviderSelected=true&apprenticeshipSessionKey=session-key");
+        urlBuilder.ReservationsLink("SelectFromCohortDetails", "ABC123", "789", "cohort-reference", "transfer-sender", "encoded-pledge")
+            .Should().Be("https://securefunding.test-eas.apprenticeships.education.gov.uk/accounts/ABC123/reservations/789/select?cohortReference=cohort-reference&transferSenderId=transfer-sender&encodedPledgeApplicationId=encoded-pledge");
     }
 
     [Test]

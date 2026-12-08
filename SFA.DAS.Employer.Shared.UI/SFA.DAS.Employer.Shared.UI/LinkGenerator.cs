@@ -55,5 +55,10 @@ namespace SFA.DAS.Employer.Shared.UI
         {
             return $"https://securefunding.{_environment}.{_domainPart}.gov.uk{route}";
         }
+
+        public string TransfersLink(string route)
+        {
+            return $"https://transfers.{_environment}.{_domainPart}.gov.uk{route}";
+        }
     }
 }
