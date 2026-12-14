@@ -44,7 +44,9 @@
                         <a class="govuk-footer__link mu-foot-privacy" href="@LinkGenerator.AccountsLink("PrivacyV2", Model.AccountId)">Privacy</a>
                     </li>
                     <li class="govuk-footer__inline-list-item">
-                        <a class="govuk-footer__link mu-foot-accessibilityStatement" href="@LinkGenerator.AccountsLink("AccessibilityStatement")">Accessibility statement</a>
+                        <a class="govuk-footer__link" href="https://accessibility-statements.education.gov.uk/statement/71" target="_blank" rel="noopener noreferrer">
+                            Accessibility <span class="govuk-visually-hidden">(opens in new tab)</span>
+                        </a>
                     </li>
                     <li class="govuk-footer__inline-list-item">
                         @if (string.IsNullOrEmpty(Model.AccountId))
