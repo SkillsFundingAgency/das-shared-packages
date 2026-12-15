@@ -27,6 +27,6 @@ public class FooterTests : TestBase
         privacyLink.Attributes["href"].Value.Should().Be("https://accounts.at-eas.apprenticeships.education.gov.uk/service/ABC123/privacy");
         cookieConsent.Attributes["href"].Value.Should().Be("https://accounts.at-eas.apprenticeships.education.gov.uk/accounts/ABC123/cookieConsent");
         termsOfUse.Attributes["href"].Value.Should().Be("https://accounts.at-eas.apprenticeships.education.gov.uk/service/termsAndConditions/overview");
-        accessibilityStatement.Attributes["href"].Value.Should().Be("https://accounts.at-eas.apprenticeships.education.gov.uk/service/accessibility-statement");
+        accessibilityStatement.Attributes["href"].Value.Should().Be("https://accessibility-statements.education.gov.uk/statement/71");
     }
 }
