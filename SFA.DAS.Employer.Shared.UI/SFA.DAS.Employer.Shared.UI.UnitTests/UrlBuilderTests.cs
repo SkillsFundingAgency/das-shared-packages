@@ -1,7 +1,6 @@
 using FluentAssertions;
-using NUnit.Framework;
 
-namespace SFA.DAS.Employer.Shared.UI.IntegrationTests.Tests;
+namespace SFA.DAS.Employer.Shared.UI.UnitTests;
 
 public class UrlBuilderTests
 {
