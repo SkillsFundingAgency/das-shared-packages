@@ -45,7 +45,8 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
 
         public static Dictionary<string, string> Finance => new Dictionary<string, string>
         {
-            { "AccountsFinance", "/accounts/{0}/finance" }
+            { "AccountsFinance", "/accounts/{0}/finance" },
+            { "AccountsTransfers", "/accounts/{0}/transfers" }
         };
 
         public static Dictionary<string, string> Identity => new Dictionary<string, string>
