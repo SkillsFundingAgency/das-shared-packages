@@ -17,6 +17,8 @@
     <PackageReference Include="Azure.Identity" Version="1.17.1" />
     <PackageReference Include="Microsoft.Bcl.Memory" Version="9.0.17" />
     <PackageReference Include="Microsoft.IdentityModel.KeyVaultExtensions" Version="7.7.1" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.16" />
     <PackageReference Include="Microsoft.Rest.ClientRuntime" Version="2.3.24" />
   </ItemGroup>
 
