@@ -36,11 +36,13 @@ public class TestApiClient(IInternalApiClient<OverriddenApiConfiguration> apiCli
     public Task<TResponse> Post<TResponse>(IPostApiRequest request) => apiClient.Post<TResponse>(request);
     public Task Post<TData>(IPostApiRequest<TData> request) => apiClient.Post(request);
     public Task Delete(IDeleteApiRequest request) => apiClient.Delete(request);
+    public Task<HttpStatusCode> Head(IHeadApiRequest request) => apiClient.Head(request);
     public Task<ApiResponse<TResponse>> DeleteWithResponseCode<TResponse>(IDeleteApiRequest request, bool includeResponse = false) => apiClient.DeleteWithResponseCode<TResponse>(request, includeResponse);
     public Task Patch<TData>(IPatchApiRequest<TData> request) => apiClient.Patch(request);
     public Task Put(IPutApiRequest request) => apiClient.Put(request);
     public Task Put<TData>(IPutApiRequest<TData> request) => apiClient.Put(request);
     public Task<ApiResponse<TResponse>> PostWithResponseCode<TResponse>(IPostApiRequest request, bool includeResponse = true) => apiClient.PostWithResponseCode<TResponse>(request, includeResponse);
+    public Task<ApiResponse<TResponse>> PostWithResponseCode<TData, TResponse>(IPostApiRequest<TData> request, bool includeResponse = true) => apiClient.PostWithResponseCode<TData, TResponse>(request, includeResponse);
     public Task<ApiResponse<string>> PatchWithResponseCode<TData>(IPatchApiRequest<TData> request) => apiClient.PatchWithResponseCode<TData>(request);
     public Task<ApiResponse<TResponse>> PutWithResponseCode<TResponse>(IPutApiRequest request) where TResponse : class => apiClient.PutWithResponseCode<TResponse>(request);
     public Task<ApiResponse<TResponse>> PatchWithResponseCode<TData, TResponse>(IPatchApiRequest<TData> request, bool includeResponse = true) => apiClient.PatchWithResponseCode<TData, TResponse>(request, includeResponse);
