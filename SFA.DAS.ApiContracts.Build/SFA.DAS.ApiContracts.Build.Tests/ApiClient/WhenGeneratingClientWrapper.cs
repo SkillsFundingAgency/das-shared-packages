@@ -34,6 +34,21 @@ public class WhenGeneratingClientWrapper
     }
 
     [Test]
+    public void ConcreteClass_ImplementsEveryInterfaceMember_IncludingDefaultImplementations()
+    {
+        var clientType = typeof(TestApiClient);
+
+        var notForwarded = clientType.GetInterfaces()
+            .SelectMany(i => clientType.GetInterfaceMap(i).TargetMethods)
+            .Where(m => m.DeclaringType != clientType)
+            .Select(m => m.DeclaringType!.Name + "." + m.Name)
+            .ToList();
+
+        notForwarded.Should().BeEmpty(
+            "every IInternalApiClient<T> member must delegate to the injected client rather than fall back to a default interface implementation");
+    }
+
+    [Test]
     public void ExtensionMethod_RegistersClientDescriptor()
     {
         var config = new ConfigurationBuilder()
