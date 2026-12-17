@@ -10,17 +10,7 @@
 }
 
 @{    
-
-    bool IsErrorPage()
-    {
-        if (ViewBag.IsErrorPage is bool)
-        {
-            return ViewBag.IsErrorPage;
-        }
-
-        return false;
-    }
-
+    
     bool ParseHideNavFromViewBag()
     {
         if (ViewBag.ShowNav is bool)
@@ -29,14 +19,7 @@
         }
 
         return true;
-    }
-
-    string GetEncodedReturnUrl(string url)
-    {
-        var encodedReturnUrl = WebUtility.UrlEncode(url);
-
-        return encodedReturnUrl;
-    }
+    }    
 
     string BuildListItemClass(NavigationSection section, NavigationSection sectionSelected)
     {
