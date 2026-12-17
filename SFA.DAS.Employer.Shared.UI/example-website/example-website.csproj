@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>DfE.Example.Web</RootNamespace>
     <AssemblyName>DfE.Example.Web</AssemblyName>
-    <UserSecretsId>menu-example-web</UserSecretsId>
+    <UserSecretsId>menu-example-web</UserSecretsId>    
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.16" />

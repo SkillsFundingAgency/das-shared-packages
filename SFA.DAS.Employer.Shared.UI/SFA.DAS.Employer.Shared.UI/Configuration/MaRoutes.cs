@@ -11,6 +11,7 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
             { "PrivacyV2", "/service/{0}/privacy" },
             { "AccessibilityStatement", "/service/accessibility-statement" },
             { "AccountsAgreements", "/accounts/{0}/agreements" },
+            { "AboutYourAgreement", "/accounts/{0}/agreements/{1}/about-your-agreement" },
             { "AccountsFinance", "/accounts/{0}/finance" },
             { "AccountsSchemes", "/accounts/{0}/schemes" },
             { "ChangePasswordReturn", "/service/password/change" },
@@ -23,6 +24,7 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
             { "Privacy", "/service/privacy" },
             { "Help", "/service/help" },
             { "CookiesInAccount", "/accounts/{0}/cookieConsent" },
+            { "CookiesInAccountDetails", "/accounts/{0}/cookieConsent/details" },
             { "CreateAccountTaskList", "/accounts/tasklist" },
             { "CreateAccountTaskListInAccount", "/accounts/{0}/tasklist" },
             { "CreateAccountProgressSaved", "/accounts/progress-saved" },
@@ -45,7 +47,8 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
 
         public static Dictionary<string, string> Finance => new Dictionary<string, string>
         {
-            { "AccountsFinance", "/accounts/{0}/finance" }
+            { "AccountsFinance", "/accounts/{0}/finance" },
+            { "TransferConnections", "/accounts/{0}/transfers/connections" }
         };
 
         public static Dictionary<string, string> Identity => new Dictionary<string, string>
@@ -78,9 +81,20 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
             { "TrainingRequest", "/accounts/{0}/employer-requests/overview?standardId={1}&requestType=CourseDetail" },
         };
         
+        public static Dictionary<string, string> Transfers => new Dictionary<string, string>()
+        {
+            { "Applications", "/accounts/{0}/applications" },
+            { "Application", "/accounts/{0}/applications/{1}" },
+            { "PledgeApplication", "/accounts/{0}/pledges/{1}/applications/{2}" }
+        };
+
         public static Dictionary<string, string> Reservations => new Dictionary<string, string>()
         {
-            { "Dashboard", "/accounts/{0}/reservations/manage" }
+            { "Dashboard", "/accounts/{0}/reservations/manage" },
+            { "ReservationsHome", "/accounts/{0}/reservations" },
+            { "SelectForAssign", "/accounts/{0}/reservations/{1}/select?providerId={2}&transferSenderId={3}&encodedPledgeApplicationId={4}&apprenticeshipSessionKey={5}" },
+            { "SelectBeforeProviderSelected", "/accounts/{0}/reservations/{1}/select?beforeProviderSelected=true&apprenticeshipSessionKey={2}" },
+            { "SelectFromCohortDetails", "/accounts/{0}/reservations/{1}/select?cohortReference={2}&transferSenderId={3}&encodedPledgeApplicationId={4}" }
         };
     }
 }
