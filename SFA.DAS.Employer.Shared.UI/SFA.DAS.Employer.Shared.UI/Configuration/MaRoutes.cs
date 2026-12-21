@@ -8,6 +8,7 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
         {
             { "AccountsTeamsView", "/accounts/{0}/teams/view" },
             { "Cookies", "/cookieConsent" },
+            { "CookieDetails", "/cookieConsent/details" },
             { "PrivacyV2", "/service/{0}/privacy" },
             { "AccessibilityStatement", "/service/accessibility-statement" },
             { "AccountsAgreements", "/accounts/{0}/agreements" },
@@ -34,7 +35,8 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
         public static Dictionary<string, string> CommitmentsV2 => new Dictionary<string, string>
         {
             { "ApprenticesHome", "/{0}" },
-            { "ApprenticeDetails", "/{0}/apprentices/{1}/details"}
+            { "ApprenticeDetails", "/{0}/apprentices/{1}/details"},
+            { "CreateFromPledgeApplication", "/{0}/unapproved/legalEntity/create?encodedpledgeapplicationid={1}&transferConnectionCode={2}" }
         };
 
         public static Dictionary<string, string> Recruit => new Dictionary<string, string>
@@ -45,7 +47,8 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
 
         public static Dictionary<string, string> Finance => new Dictionary<string, string>
         {
-            { "AccountsFinance", "/accounts/{0}/finance" }
+            { "AccountsFinance", "/accounts/{0}/finance" },
+            { "AccountsTransfers", "/accounts/{0}/transfers" }
         };
 
         public static Dictionary<string, string> Identity => new Dictionary<string, string>
