@@ -36,7 +36,7 @@ namespace SFA.DAS.Employer.Shared.UI.Configuration
         {
             { "ApprenticesHome", "/{0}" },
             { "ApprenticeDetails", "/{0}/apprentices/{1}/details"},
-            { "CreateFromPledgeApplication", "{0}/unapproved/legalEntity/create?encodedpledgeapplicationid={1}&transferConnectionCode={2}"}
+            { "CreateFromPledgeApplication", "/{0}/unapproved/legalEntity/create?encodedpledgeapplicationid={1}&transferConnectionCode={2}" }
         };
 
         public static Dictionary<string, string> Recruit => new Dictionary<string, string>
