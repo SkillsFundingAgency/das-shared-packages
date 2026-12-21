@@ -87,6 +87,13 @@ namespace SFA.DAS.Employer.Shared.UI
             return _generator.ReservationsLink(route);
         }
 
+        public string TransfersLink(string routeName, params string[] args)
+        {
+            var route = MaRoutes.Transfers[routeName];
+            route = FormatRoute(route, args);
+            return _generator.TransfersLink(route);
+        }
+
         private string FormatRoute(string route, params string[] args)
         {
             if (args != null && args.Length > 0)
